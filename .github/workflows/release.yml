@@ -14,7 +14,7 @@ jobs:
     # TEMPORARY: pointed at the branch under test (purpleclay/release-workflows#163,
     # an SBOM attestation for images), not a pinned SHA. Revert to a pinned SHA
     # if this repo is kept.
-    uses: purpleclay/release-workflows/.github/workflows/release-go.yml@163-smoke
+    uses: purpleclay/release-workflows/.github/workflows/release-go.yml@163-attest-an-sbom-for-images
     with:
       bin: nsv
       # cgo: true drops windows/* support (no reviewed mingw path) and moves
@@ -32,7 +32,7 @@ jobs:
       packages: write # push the image to GHCR
       id-token: write # OIDC identity for Sigstore signing
       attestations: write # persist the image attestation
-    uses: purpleclay/release-workflows/.github/workflows/release-container.yml@163-smoke
+    uses: purpleclay/release-workflows/.github/workflows/release-container.yml@163-attest-an-sbom-for-images
     with:
       bin: nsv
       built-by: release-go
@@ -41,3 +41,4 @@ jobs:
       scripts: .github/container/entrypoint.sh
       entrypoint: '["/usr/bin/tini","--","/usr/bin/entrypoint.sh"]'
       cmd: '["--help"]'
+
